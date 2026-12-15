@@ -13,6 +13,9 @@ public interface AppUserManagerLinkRepository extends JpaRepository<AppUserManag
 
     void deleteByManagedUser_UserId(Long managedUserId);
 
-    /** Links where the given user is the manager (used when that account is removed). */
+    /**
+     * Links where the given user is the manager (used when that account is
+     * removed).
+     */
     void deleteByManager_UserId(Long managerUserId);
 }

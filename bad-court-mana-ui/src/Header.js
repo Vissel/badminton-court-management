@@ -22,6 +22,7 @@ import AssessmentIcon from "@mui/icons-material/Assessment";
 import PaymentsIcon from "@mui/icons-material/Payments";
 import Inventory2Icon from "@mui/icons-material/Inventory2";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
+import CreditCardIcon from "@mui/icons-material/CreditCard";
 import LogoutIcon from "@mui/icons-material/Logout";
 import PersonIcon from "@mui/icons-material/Person";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -69,6 +70,7 @@ function Header() {
               { label: "Thống kê", path: "/report", icon: AssessmentIcon },
               { label: "Quản lý nợ", path: "/debtManagement", icon: PaymentsIcon },
               { label: "Quản lý kho", path: "/inventory", icon: Inventory2Icon },
+              { label: "Quản lý thẻ", path: "/cards", icon: CreditCardIcon },
               { label: "Quản lý user", path: "/user-management", icon: ManageAccountsIcon },
             ],
           },

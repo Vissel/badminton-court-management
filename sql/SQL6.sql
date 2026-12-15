@@ -3,6 +3,11 @@ use `badminton-qa`;
 GRANT SUPER ON *.* TO 'badmintonqa-user'@'localhost';
 FLUSH PRIVILEGES;
 
+-- Revoke
+REVOKE SUPER ON *.* FROM 'badmintonqa-user'@'localhost';
+FLUSH PRIVILEGES;
+
+
 -- verify 
 SELECT VERSION();                                   -- which block to use
 SHOW GRANTS FOR 'badmintonqa-user'@'localhost'; 
@@ -45,7 +50,8 @@ select a.ava_id, p.player_id, p. player_name, a.services, a. pay_amount, a.is_ca
  from available_player a inner join player p on a.player_id = p.player_id
 where p.player_name ='nguoi choi 05';
 
-select * from player
+select * from app_user;
+select * from player;
 where player_name ='nguoi choi 03';
 
 select * from available_player

@@ -11,6 +11,7 @@ import DebtManagementPage from "./page/DebtManagementPage";
 import BillingPage from "./page/BillingPage";
 import ProductPage from "./page/ProductPage";
 import InventoryPage from "./page/InventoryPage";
+import CardManagementPage from "./page/CardManagementPage";
 import Footer from "./Footer";
 import Header from "./Header";
 import { AuthProvider } from "./context/AuthContext";
@@ -107,6 +108,14 @@ function App() {
                 element={
                   <ProtectedRoute roles={["Root", "Administrator"]}>
                     <InventoryPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/cards"
+                element={
+                  <ProtectedRoute roles={["Root", "Administrator"]}>
+                    <CardManagementPage />
                   </ProtectedRoute>
                 }
               />

@@ -12,5 +12,7 @@ public interface UserRepository extends JpaRepository<Player, Integer> {
 
     List<Player> findAllByPlayerName(String name);
 
+    Optional<Player> findByCardUid(String cardUid);
 
+    boolean existsByCardUidAndPlayerIdNot(String cardUid, int playerId);
 }

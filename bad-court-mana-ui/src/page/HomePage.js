@@ -30,7 +30,17 @@ import AdvancePaymentDialog from "./dialog/AdvancePaymentDialog";
 import RentByTimeDialog from "./dialog/RentByTimeDialog";
 import RentFinishConfirm from "./dialog/RentFinishConfirm";
 import ReceiptPrintDialog from "./dialog/ReceiptPrintDialog";
+import AssignCardDialog from "./dialog/AssignCardDialog";
 import { VN_CURRENCY, formatVND } from "./MoneyUtils";
+import { checkinByCard } from "../api/rfidApi";
+import { useRfidScanner } from "./rfid/useRfidScanner";
+import {
+  isRfidSoundMuted,
+  setRfidSoundMuted,
+  playSuccessSound,
+  playDuplicateSound,
+  playErrorSound,
+} from "./rfid/rfidSound";
 
 const RENT_BY_TIME_PREFIX = "Thuê theo giờ "
 const VN_COST_IN_PERSON = "Tiền sân";
@@ -127,6 +137,26 @@ function HomePage() {
   const [rentalInfoMap, setRentalInfoMap] = useState({}); // courtId -> rental info
   const [showFinishConfirm, setShowFinishConfirm] = useState(false);
   const [finishRentCourtId, setFinishRentCourtId] = useState(null);
+
+  // RFID card swipe check-in
+  const [rfidStatus, setRfidStatus] = useState({
+    tone: "idle",
+    message: "Quẹt thẻ RFID để check-in",
+  });
+  const [rfidSnackbar, setRfidSnackbar] = useState({
+    open: false,
+    severity: "success",
+    message: "",
+  });
+  const [soundMuted, setSoundMuted] = useState(() => isRfidSoundMuted());
+  // UID of an unknown card waiting to be linked to a player (AssignCardDialog)
+  const [unassignedCardUid, setUnassignedCardUid] = useState(null);
+  const isRfidBusyRef = useRef(false);
+  const recentScanRef = useRef({ uid: "", time: 0 });
+  const costInPersonRef = useRef(costInPerson);
+  useEffect(() => {
+    costInPersonRef.current = costInPerson;
+  }, [costInPerson]);
 
   const responseSuccess = (response) => {
     return response != null && response.status === 200 && response.data != null;
@@ -818,6 +848,9 @@ function HomePage() {
     // player: Array[Services]
     setServiceToPlayer(playerName, serviceName, cost, costFormat, meta);
   };
+  // Latest handler for the long-lived RFID scanner callback (see below).
+  const handleDropServiceRef = useRef(handleDropService);
+  handleDropServiceRef.current = handleDropService;
 
   // Handle clicking on player
   const handleClickPlayer = (p) => {
@@ -917,6 +950,116 @@ function HomePage() {
       }
     }
     return response;
+  };
+
+  // ── RFID card swipe check-in ───────────────────────────────────────────
+  const handleCardScanned = useCallback(
+    async (rawUid) => {
+      const uid = (rawUid || "").trim().toUpperCase();
+      if (!uid || isRfidBusyRef.current) return;
+
+      const now = Date.now();
+      if (
+        recentScanRef.current.uid === uid &&
+        now - recentScanRef.current.time < 3000
+      ) {
+        return;
+      }
+      recentScanRef.current = { uid, time: now };
+      isRfidBusyRef.current = true;
+      try {
+        const res = await checkinByCard(uid);
+        const result = res?.data;
+        const data = result?.data;
+        const status = data?.status;
+        const playerName = data?.playerName;
+
+        if (status === "CHECKED_IN") {
+          setAvailablePlayers((prev) =>
+            prev.includes(playerName) ? prev : [...prev, playerName]
+          );
+          // Same effect as the manual "Bỏ qua" add: Tiền sân is billed per player.
+          if (costInPersonRef.current != null) {
+            handleDropServiceRef.current?.(
+              playerName,
+              VN_COST_IN_PERSON,
+              costInPersonRef.current,
+              formatVND(costInPersonRef.current)
+            );
+          }
+          playSuccessSound();
+          const msg = `Check-in: ${playerName}`;
+          setRfidStatus({ tone: "success", message: msg });
+          setRfidSnackbar({ open: true, severity: "success", message: msg });
+        } else if (status === "ALREADY_CHECKED_IN") {
+          playDuplicateSound();
+          const msg = `Người chơi ${playerName || ""} đã check-in trong phiên này.`;
+          setRfidStatus({ tone: "warning", message: msg });
+          setRfidSnackbar({ open: true, severity: "warning", message: msg });
+        } else if (status === "CARD_NOT_ASSIGNED") {
+          playErrorSound();
+          setRfidStatus({
+            tone: "error",
+            message: `Thẻ ${uid} chưa được gán cho người chơi nào.`,
+          });
+          setUnassignedCardUid(uid);
+          // Clear dedupe so the retry right after linking the card is processed.
+          recentScanRef.current = { uid: "", time: 0 };
+        } else {
+          playErrorSound();
+          const msg =
+            result?.errorMessage || data?.message || "Không thể check-in bằng thẻ.";
+          setRfidStatus({ tone: "error", message: msg });
+          emitApiError(msg);
+        }
+      } catch (error) {
+        playErrorSound();
+        const msg = responseMessage(
+          error?.response?.data,
+          "Lỗi kết nối khi check-in bằng thẻ."
+        );
+        setRfidStatus({ tone: "error", message: msg });
+        emitApiError(msg);
+      } finally {
+        isRfidBusyRef.current = false;
+      }
+    },
+    []
+  );
+
+  // The reader only listens while the main Home view is active (no dialog open).
+  const rfidEnabled =
+    !showDialog &&
+    !showAdvanceDialog &&
+    !showPayConfirmDialog &&
+    !showRentDialog &&
+    !showGameDialog &&
+    !showShuttleDialog &&
+    !showCancelConfirmDialog &&
+    !showFinishConfirm &&
+    receiptBillId == null &&
+    !unassignedCardUid;
+
+  useRfidScanner(handleCardScanned, { enabled: rfidEnabled });
+
+  const handleToggleSound = () => {
+    const next = !soundMuted;
+    setSoundMuted(next);
+    setRfidSoundMuted(next);
+    // Confirm the speaker works when turning sound back on.
+    if (!next) {
+      setTimeout(() => playSuccessSound(), 30);
+    }
+  };
+
+  const handleCardAssigned = (saved) => {
+    const uid = saved?.cardUid || unassignedCardUid;
+    setUnassignedCardUid(null);
+    recentScanRef.current = { uid: "", time: 0 };
+    if (uid) {
+      // Finish the check-in now that the card belongs to a player.
+      handleCardScanned(uid);
+    }
   };
 
   // HomePage useEffect
@@ -1331,6 +1474,9 @@ function HomePage() {
               setNewPlayer={setNewPlayer}
               onDropService={handleDropService}
               onClickPlayer={handleClickPlayer}
+              rfidStatus={rfidStatus}
+              soundMuted={soundMuted}
+              onToggleSound={handleToggleSound}
             />
           </div>
           {showDialog && (
@@ -1495,6 +1641,13 @@ function HomePage() {
               setShowDialog(false);
             }}
           />
+          <AssignCardDialog
+            show={unassignedCardUid != null}
+            cardUid={unassignedCardUid || ""}
+            allowScan={false}
+            onClose={() => setUnassignedCardUid(null)}
+            onAssigned={handleCardAssigned}
+          />
           <Snackbar
             open={paySuccess}
             autoHideDuration={2000}
@@ -1511,6 +1664,26 @@ function HomePage() {
               sx={{ width: "100%" }}
             >
               {paySuccessMsg}
+            </Alert>
+          </Snackbar>
+          <Snackbar
+            open={rfidSnackbar.open}
+            autoHideDuration={2500}
+            anchorOrigin={{ vertical: "top", horizontal: "center" }}
+            onClose={(_, reason) => {
+              if (reason === "clickaway") return;
+              setRfidSnackbar((prev) => ({ ...prev, open: false }));
+            }}
+          >
+            <Alert
+              severity={rfidSnackbar.severity}
+              variant="filled"
+              onClose={() =>
+                setRfidSnackbar((prev) => ({ ...prev, open: false }))
+              }
+              sx={{ width: "100%" }}
+            >
+              {rfidSnackbar.message}
             </Alert>
           </Snackbar>
         </Box>

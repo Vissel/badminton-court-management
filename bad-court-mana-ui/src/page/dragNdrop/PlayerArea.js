@@ -7,8 +7,19 @@ import InputAdornment from "@mui/material/InputAdornment";
 import IconButton from "@mui/material/IconButton";
 import SearchIcon from "@mui/icons-material/Search";
 import CloseIcon from "@mui/icons-material/Close";
+import NfcIcon from "@mui/icons-material/Nfc";
+import VolumeUpIcon from "@mui/icons-material/VolumeUp";
+import VolumeOffIcon from "@mui/icons-material/VolumeOff";
+import Tooltip from "@mui/material/Tooltip";
 import { ItemTypes } from "../ItemTypes";
 import DraggablePlayer from "./DraggablePlayer";
+
+const RFID_TONE_COLOR = {
+  idle: "text.secondary",
+  success: "success.main",
+  warning: "warning.main",
+  error: "error.main",
+};
 
 export default function PlayerArea({
   availablePlayers,
@@ -18,7 +29,13 @@ export default function PlayerArea({
   setNewPlayer,
   onDropService,
   onClickPlayer,
+  rfidStatus,
+  soundMuted = false,
+  onToggleSound,
 }) {
+  const rfidTone = rfidStatus?.tone || "idle";
+  const rfidMessage = rfidStatus?.message || "Quẹt thẻ RFID để check-in";
+  const rfidColor = RFID_TONE_COLOR[rfidTone] || "text.secondary";
   const [duplicateWarning, setDuplicateWarning] = useState(false);
   const [isSearchMode, setIsSearchMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -99,6 +116,50 @@ export default function PlayerArea({
             ? `Kết quả: ${filteredPlayers.length}/${availablePlayers.length}`
             : `Tổng người chơi: ${availablePlayers.length}`}
         </Typography>
+      </Box>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 0.5,
+          mb: 0.75,
+          px: 0.25,
+          minHeight: 26,
+        }}
+      >
+        <NfcIcon fontSize="small" sx={{ color: rfidColor, flexShrink: 0 }} />
+        <Typography
+          variant="caption"
+          title={rfidMessage}
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            color: rfidColor,
+            fontWeight: rfidTone === "idle" ? 400 : 600,
+            lineHeight: 1.25,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {rfidMessage}
+        </Typography>
+        {onToggleSound && (
+          <Tooltip title={soundMuted ? "Bật âm thanh" : "Tắt âm thanh"}>
+            <IconButton
+              size="small"
+              onClick={onToggleSound}
+              aria-label={soundMuted ? "Bật âm thanh" : "Tắt âm thanh"}
+              color={soundMuted ? "default" : "primary"}
+            >
+              {soundMuted ? (
+                <VolumeOffIcon fontSize="small" />
+              ) : (
+                <VolumeUpIcon fontSize="small" />
+              )}
+            </IconButton>
+          </Tooltip>
+        )}
       </Box>
       <TextField
         className="player-area-input"

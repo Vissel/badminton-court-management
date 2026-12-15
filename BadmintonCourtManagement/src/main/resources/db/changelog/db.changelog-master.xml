@@ -135,4 +135,7 @@
     <changeSet id="039" author="thach">
         <sqlFile path="db/changelog/user-soft-delete.sql"/>
     </changeSet>
+    <changeSet id="040" author="thach">
+        <sqlFile path="db/changelog/player-card.sql"/>
+    </changeSet>
 </databaseChangeLog>
