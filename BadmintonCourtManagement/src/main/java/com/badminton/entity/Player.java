@@ -23,14 +23,14 @@ public class Player {
 	private int playerId;
 
 	private String playerName;
-	
+
 	/**
 	 * UID of the RFID card linked to this player (stored upper-case); null when
 	 * the player has no card.
 	 */
 	@Column(name = "card_uid", unique = true, length = 64)
 	private String cardUid;
-	
+
 	@Column(updatable = false, insertable = false)
 	private Timestamp createdDate;
 

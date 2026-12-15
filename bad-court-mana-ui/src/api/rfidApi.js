@@ -6,19 +6,19 @@ import api from "./index";
 // { status, ... }, errorMessage } — callers read data.status and drive their own
 // beep/snackbar, so the generic error toast is suppressed here.
 export const checkinByCard = (cardUid) =>
-  api.post("/court-mana/checkinByCard", { cardUid }, { skipErrorToast: true });
+    api.post("/court-mana/checkinByCard", { cardUid }, { skipErrorToast: true });
 
 export const assignCard = ({ playerName, cardUid, replaceExisting }) =>
-  api.post(
-    "/court-mana/assignCard",
-    { playerName, cardUid, replaceExisting: Boolean(replaceExisting) },
-    { skipErrorToast: true }
-  );
+    api.post(
+        "/court-mana/assignCard",
+        { playerName, cardUid, replaceExisting: Boolean(replaceExisting) },
+        { skipErrorToast: true }
+    );
 
 export const removeCard = (playerName) =>
-  api.post("/court-mana/removeCard", { playerName }, { skipErrorToast: true });
+    api.post("/court-mana/removeCard", { playerName }, { skipErrorToast: true });
 
 export const getPlayerCards = (keyword) =>
-  api.get("/court-mana/getPlayerCards", {
-    params: keyword ? { keyword } : {},
-  });
+    api.get("/court-mana/getPlayerCards", {
+        params: keyword ? { keyword } : {},
+    });

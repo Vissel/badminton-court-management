@@ -22,10 +22,13 @@ import java.util.Optional;
 /**
  * RFID card <-> player linking and card-swipe check-in.
  * <p>
- * A card check-in mirrors the manual "add player" flow minus the advance dialog:
+ * A card check-in mirrors the manual "add player" flow minus the advance
+ * dialog:
  * it adds an {@link AvailablePlayer} row for the current session with no
- * advance. An active row (leave_time is null) is the check-in state, so a second
- * swipe of the same card while the player is still in the session (on a court or
+ * advance. An active row (leave_time is null) is the check-in state, so a
+ * second
+ * swipe of the same card while the player is still in the session (on a court
+ * or
  * waiting) reports ALREADY_CHECKED_IN instead of duplicating the row.
  */
 @Slf4j
@@ -183,7 +186,8 @@ public class CorePlayerCardService {
      * (mirrors normalizeSearchText on the frontend).
      */
     private static String normalizeForSearch(String value) {
-        if (value == null) return "";
+        if (value == null)
+            return "";
         String lower = value.trim().toLowerCase(Locale.ROOT).replace('đ', 'd');
         return java.text.Normalizer.normalize(lower, java.text.Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");

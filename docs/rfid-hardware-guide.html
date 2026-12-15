@@ -256,7 +256,8 @@
             <p class="sub">
                 Target application: <strong>Badminton Court Management</strong> (Spring Boot backend + React/MUI
                 frontend).<br>
-                Hardware selection · suppliers in Vietnam · counter setup · integration · staff usage · troubleshooting.<br>
+                Hardware selection · suppliers in Vietnam · counter setup · integration · staff usage ·
+                troubleshooting.<br>
                 Document version: 15 December 2026. Hardware prices are reference ranges collected in December 2026 —
                 always confirm stock and price with the seller before ordering.
             </p>
@@ -285,7 +286,8 @@
                 presses <strong>Enter</strong>.</li>
             <li>No driver or SDK is required — the OS sees a keyboard.</li>
             <li>The Home page captures that fast keystroke sequence on the browser window and sends the UID to
-                <code>POST /court-mana/checkinByCard</code>.</li>
+                <code>POST /court-mana/checkinByCard</code>.
+            </li>
             <li>The backend finds the player linked to the UID (<code>player.card_uid</code>) and checks them into the
                 current session (same effect as adding a player manually with <strong>advance = 0</strong>); the
                 frontend then adds the <code>Tiền sân</code> service and plays a confirmation beep.</li>
@@ -323,7 +325,8 @@
                 <tr>
                     <td>Outputs UID as plain text (decimal 10 digits or HEX)</td>
                     <td>Must</td>
-                    <td>Stored in <code>player.card_uid</code> as <code>VARCHAR(64)</code>, normalized to upper-case, trimmed</td>
+                    <td>Stored in <code>player.card_uid</code> as <code>VARCHAR(64)</code>, normalized to upper-case,
+                        trimmed</td>
                 </tr>
                 <tr>
                     <td>Reads 125 kHz EM4100 cards <em>or</em> 13.56 MHz Mifare cards</td>
@@ -357,7 +360,8 @@
             <p class="t">Note on speed</p>
             <p>The system accepts keys arriving within <strong>80 ms</strong> of each other (configurable in
                 <code>useRfidScanner.js</code>). Standard USB readers type at 10–40 ms per character, so most models
-                pass. Avoid readers configured with a long prefix/suffix or slow output; ask the seller for a live test.</p>
+                pass. Avoid readers configured with a long prefix/suffix or slow output; ask the seller for a live test.
+            </p>
         </div>
 
         <h3>2.2 Recommended options</h3>
@@ -395,7 +399,8 @@
                     <td>Printed QR/barcode, laminated</td>
                     <td>High, higher cost</td>
                     <td>Scanner ~790,000–2,350,000 VND; printing/laminating extra</td>
-                    <td>Only if you prefer phone-QR or printed codes; printed labels may glare and wear out faster than keyfobs.</td>
+                    <td>Only if you prefer phone-QR or printed codes; printed labels may glare and wear out faster than
+                        keyfobs.</td>
                 </tr>
                 <tr>
                     <td>D — Phone-scans-a-poster-QR</td>
@@ -417,8 +422,10 @@
 
         <h3>2.3 Cards</h3>
         <ul class="tight">
-            <li>Buy <strong>pre-programmed</strong> cards/keyfobs (each has a unique UID). They can be attached to a key ring.</li>
-            <li>Prefer <strong>ABS keyfob / waterproof</strong> versions over thin PVC cards for players who keep them in a pocket or bag.</li>
+            <li>Buy <strong>pre-programmed</strong> cards/keyfobs (each has a unique UID). They can be attached to a key
+                ring.</li>
+            <li>Prefer <strong>ABS keyfob / waterproof</strong> versions over thin PVC cards for players who keep them
+                in a pocket or bag.</li>
             <li>Buy <strong>at least 20% spare</strong> cards for new players and replacements.</li>
             <li>Record nothing on the card except its UID; the player link lives in the database.</li>
         </ul>
@@ -487,7 +494,8 @@
                     <td>Điện Tử Tuyết Nga (TP.HCM)</td>
                     <td>dientutuyetnga.com</td>
                     <td>USB RFID 125 kHz readers (e.g., JT308 class)</td>
-                    <td>Reader ~100,000–130,000 VND; ask for “đầu đọc thẻ từ cổng USB, xuất dạng bàn phím (HID), có phím Enter”</td>
+                    <td>Reader ~100,000–130,000 VND; ask for “đầu đọc thẻ từ cổng USB, xuất dạng bàn phím (HID), có phím
+                        Enter”</td>
                 </tr>
                 <tr>
                     <td>Thế Giới IC</td>
@@ -556,7 +564,8 @@
 
         <h3>3.3 What to ask the seller (copy this message)</h3>
         <div class="box">
-            <p>“Tôi cần <strong>đầu đọc thẻ RFID cổng USB hoạt động như bàn phím (USB HID keyboard wedge)</strong>, cắm là
+            <p>“Tôi cần <strong>đầu đọc thẻ RFID cổng USB hoạt động như bàn phím (USB HID keyboard wedge)</strong>, cắm
+                là
                 dùng không cần cài driver. Khi quẹt thẻ, đầu đọc tự gõ mã UID (dạng số thập phân 10 chữ số hoặc HEX)
                 rồi tự gửi phím <strong>Enter</strong>. Tần số 125kHz (EM4100) hoặc 13.56MHz (Mifare) — báo giá cả đầu
                 đọc và phôi thẻ/keyfob đi kèm. Có bảo hành và cho test quẹt vào Notepad trước khi mua không?”</p>
@@ -578,16 +587,20 @@
         <h3>4.1 Counter PC requirements</h3>
         <ul class="tight">
             <li>Windows 10/11 (or macOS) with a modern browser: <strong>Chrome or Edge</strong> recommended.</li>
-            <li>Network access to the backend API (<code>REACT_APP_API_BASE_URL</code> configured in the frontend build).</li>
+            <li>Network access to the backend API (<code>REACT_APP_API_BASE_URL</code> configured in the frontend
+                build).</li>
             <li>Working speakers (the browser plays beeps for success / duplicate / error).</li>
-            <li>Staff account with role <strong>Coordinator</strong>, <strong>Administrator</strong>, or <strong>Root</strong> (Home page access).</li>
-            <li>Card management page <code>/cards</code> requires <strong>Administrator</strong> or <strong>Root</strong>.</li>
+            <li>Staff account with role <strong>Coordinator</strong>, <strong>Administrator</strong>, or
+                <strong>Root</strong> (Home page access).</li>
+            <li>Card management page <code>/cards</code> requires <strong>Administrator</strong> or
+                <strong>Root</strong>.</li>
         </ul>
 
         <h3>4.2 Connect the reader</h3>
         <ol>
             <li>Plug the reader into a <strong>USB port directly on the PC</strong> (avoid unpowered hubs).</li>
-            <li>If the cable is too short, use a <strong>USB extension cable</strong>; avoid passive extensions over 3 m.</li>
+            <li>If the cable is too short, use a <strong>USB extension cable</strong>; avoid passive extensions over 3
+                m.</li>
             <li>Place the reader on the counter, away from metal plates and away from other RFID readers (metal and
                 proximity can reduce read range).</li>
             <li>Route the cable so players cannot trip on it; a small stand or double-sided tape helps.</li>
@@ -595,12 +608,14 @@
 
         <h3>4.3 Operating system settings</h3>
         <ol>
-            <li><strong>Keyboard layout:</strong> set the input language to <strong>English (US)</strong> for the counter
+            <li><strong>Keyboard layout:</strong> set the input language to <strong>English (US)</strong> for the
+                counter
                 PC. Reader keystrokes are interpreted through the keyboard layout.</li>
             <li><strong>Turn off Vietnamese input method (Unikey / EVKey / Windows Vietnamese IME)</strong> while
                 scanning. In Vietnamese typing mode, letter combinations can change (e.g., <code>aw</code> →
                 <code>ă</code>), corrupting the UID. If staff need Vietnamese typing elsewhere, switch input to ENG
-                (or use the tray icon) before scanning.</li>
+                (or use the tray icon) before scanning.
+            </li>
             <li><strong>Disable sleep / screen saver</strong> on the counter PC so the check-in page stays open.</li>
             <li>Optional: set the browser to open the app URL in <strong>kiosk/full-screen</strong> mode
                 (<code>chrome.exe --kiosk "https://&lt;your-domain&gt;/&lt;base-path&gt;"</code>), and disable browser
@@ -642,7 +657,8 @@
             <code>application-prod.properties</code>), so the column is created automatically when the new backend build
             starts.
         </p>
-        <p>If you deploy a WAR to Tomcat, replace the WAR and restart Tomcat; watch the startup log for Liquibase applying
+        <p>If you deploy a WAR to Tomcat, replace the WAR and restart Tomcat; watch the startup log for Liquibase
+            applying
             changeset <code>040</code>. Verify on the database:</p>
         <pre><code>SHOW COLUMNS FROM player LIKE 'card_uid';
 -- Expected: card_uid | varchar(64) | YES | | NULL |
@@ -650,7 +666,8 @@
 SHOW INDEX FROM player WHERE Key_name = 'uk_player_card_uid';
 -- Expected: one row, Non_unique = 0, Column_name = card_uid</code></pre>
 
-        <p>If a database already has the <code>card_uid</code> column (manual setup), Liquibase will report a checksum or
+        <p>If a database already has the <code>card_uid</code> column (manual setup), Liquibase will report a checksum
+            or
             “column exists” error — in that case confirm the column/index exist and mark the changeset accordingly, or
             apply the SQL manually:</p>
         <pre><code>ALTER TABLE `player`
@@ -660,7 +677,7 @@ SHOW INDEX FROM player WHERE Key_name = 'uk_player_card_uid';
 
         <h3>5.2 How the integration works</h3>
         <div class="box flow">
-<pre><code>[USB RFID reader]
+            <pre><code>[USB RFID reader]
    │  types UID + Enter (keydown events)
    ▼
 [Browser — Home page]
@@ -735,7 +752,8 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                     <td><code>CHECKED_IN</code></td>
                     <td>200</td>
                     <td>Player was added to current session</td>
-                    <td>Player appears in the left panel; <code>Tiền sân</code> service added; success beep + snackbar</td>
+                    <td>Player appears in the left panel; <code>Tiền sân</code> service added; success beep + snackbar
+                    </td>
                 </tr>
                 <tr>
                     <td><code>ALREADY_CHECKED_IN</code></td>
@@ -761,23 +779,29 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
         <h4>Permissions</h4>
         <ul class="tight">
             <li><code>/court-mana/**</code> (Home page check-in, assign/remove from the unknown-card dialog):
-                <code>ROOT</code>, <code>ADMINISTRATOR</code>, <code>COORDINATOR</code>.</li>
+                <code>ROOT</code>, <code>ADMINISTRATOR</code>, <code>COORDINATOR</code>.
+            </li>
             <li>Frontend route <code>/cards</code> (“Quản lý thẻ” in the <strong>Admin</strong> menu):
-                <code>Root</code>, <code>Administrator</code>.</li>
+                <code>Root</code>, <code>Administrator</code>.
+            </li>
         </ul>
 
         <h3>5.3 Data rules</h3>
         <ul class="tight">
             <li>Card UID is normalized to <strong>trimmed upper-case</strong> on both frontend and backend; stored as
-                <code>VARCHAR(64)</code>, unique across all players.</li>
-            <li>One player can hold at most <strong>one</strong> card; one card belongs to <strong>one</strong> player.</li>
-            <li>A player created implicitly by linking a card is a normal player in <code>player</code> — it appears in the
+                <code>VARCHAR(64)</code>, unique across all players.
+            </li>
+            <li>One player can hold at most <strong>one</strong> card; one card belongs to <strong>one</strong> player.
+            </li>
+            <li>A player created implicitly by linking a card is a normal player in <code>player</code> — it appears in
+                the
                 Card page; the same name is reused when the player returns (player names are unique).</li>
             <li>“Gỡ thẻ” (remove card) only clears <code>card_uid</code>; the player and their session/billing history
                 remain.</li>
             <li>Swipe check-in adds the player to the current session with <strong>advance = 0</strong> (no
                 <code>Trả trước</code> dialog). Staff can add advance/services later from the player's Service dialog as
-                usual.</li>
+                usual.
+            </li>
             <li>There is no separate check-in log table; the active <code>available_player</code> row
                 (<code>leave_time IS NULL</code>) is the check-in state.</li>
         </ul>
@@ -792,13 +816,42 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                 </tr>
             </thead>
             <tbody>
-                <tr><td>Max gap between UID keys</td><td>80 ms</td><td><code>useRfidScanner</code> (<code>maxInterKeyMs</code>)</td></tr>
-                <tr><td>Minimum UID length</td><td>4 characters</td><td><code>useRfidScanner</code> (<code>minLength</code>)</td></tr>
-                <tr><td>Same-UID dedupe in browser</td><td>3 seconds</td><td><code>HomePage.js</code></td></tr>
-                <tr><td>Scanner active</td><td>Only when no dialog is open on Home page</td><td><code>HomePage.js</code> (<code>rfidEnabled</code>)</td></tr>
-                <tr><td>Ignored key sources</td><td><code>input</code>, <code>textarea</code>, <code>select</code>, <code>contentEditable</code>, modifiers, auto-repeat</td><td><code>useRfidScanner</code></td></tr>
-                <tr><td>Mute preference storage</td><td><code>localStorage["rfid_checkin_sound_muted"]</code></td><td><code>rfidSound.js</code></td></tr>
-                <tr><td>Sounds</td><td>Web Audio beeps (success 2 high, duplicate 2 low, error 1 low)</td><td><code>rfidSound.js</code></td></tr>
+                <tr>
+                    <td>Max gap between UID keys</td>
+                    <td>80 ms</td>
+                    <td><code>useRfidScanner</code> (<code>maxInterKeyMs</code>)</td>
+                </tr>
+                <tr>
+                    <td>Minimum UID length</td>
+                    <td>4 characters</td>
+                    <td><code>useRfidScanner</code> (<code>minLength</code>)</td>
+                </tr>
+                <tr>
+                    <td>Same-UID dedupe in browser</td>
+                    <td>3 seconds</td>
+                    <td><code>HomePage.js</code></td>
+                </tr>
+                <tr>
+                    <td>Scanner active</td>
+                    <td>Only when no dialog is open on Home page</td>
+                    <td><code>HomePage.js</code> (<code>rfidEnabled</code>)</td>
+                </tr>
+                <tr>
+                    <td>Ignored key sources</td>
+                    <td><code>input</code>, <code>textarea</code>, <code>select</code>, <code>contentEditable</code>,
+                        modifiers, auto-repeat</td>
+                    <td><code>useRfidScanner</code></td>
+                </tr>
+                <tr>
+                    <td>Mute preference storage</td>
+                    <td><code>localStorage["rfid_checkin_sound_muted"]</code></td>
+                    <td><code>rfidSound.js</code></td>
+                </tr>
+                <tr>
+                    <td>Sounds</td>
+                    <td>Web Audio beeps (success 2 high, duplicate 2 low, error 1 low)</td>
+                    <td><code>rfidSound.js</code></td>
+                </tr>
             </tbody>
         </table>
 
@@ -818,24 +871,29 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                 swipe the new card into the <strong>“Mã thẻ RFID (UID)”</strong> field (or type it), select an existing
                 player or type a new name, then click <strong>“Gán thẻ”</strong>.
                 <ul>
-                    <li>If you picked a player who already has a different card, tick <strong>“Thay thế thẻ hiện tại”</strong>
+                    <li>If you picked a player who already has a different card, tick <strong>“Thay thế thẻ hiện
+                            tại”</strong>
                         before saving.</li>
                 </ul>
             </li>
-            <li>Option 2 — assign from the table: find the player with the search box, click <strong>“Gán thẻ”</strong> or
-                <strong>“Đổi thẻ”</strong>, swipe the card (or type the UID), and save.</li>
+            <li>Option 2 — assign from the table: find the player with the search box, click <strong>“Gán thẻ”</strong>
+                or
+                <strong>“Đổi thẻ”</strong>, swipe the card (or type the UID), and save.
+            </li>
             <li>To unlink a card, click <strong>“Gỡ thẻ”</strong> and confirm.</li>
         </ol>
         <div class="box tip">
             <p>While a dialog is open, the scanner fills the UID field automatically <strong>as long as the cursor is
-                not inside another text field</strong>. The “Tên người chơi” box can be focused for typing names; for
+                    not inside another text field</strong>. The “Tên người chơi” box can be focused for typing names;
+                for
                 the UID, simply swipe while focus is outside inputs.</p>
         </div>
 
         <h3>6.2 Daily check-in at the Home page</h3>
         <ol>
             <li>Staff keeps the <strong>Trang chủ</strong> (Home) page open. The player panel shows
-                <strong>“Quẹt thẻ RFID để check-in”</strong>.</li>
+                <strong>“Quẹt thẻ RFID để check-in”</strong>.
+            </li>
             <li>The player taps their card on the reader.</li>
         </ol>
         <table>
@@ -855,7 +913,8 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                 </tr>
                 <tr>
                     <td>Already checked in</td>
-                    <td>2 low beeps; warning snackbar <strong>“Người chơi &lt;name&gt; đã check-in trong phiên này.”</strong></td>
+                    <td>2 low beeps; warning snackbar <strong>“Người chơi &lt;name&gt; đã check-in trong phiên
+                            này.”</strong></td>
                     <td>No action — the player is already in the session or playing on a court</td>
                 </tr>
                 <tr>
@@ -881,7 +940,8 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
 
         <h3>6.3 Sound toggle</h3>
         <p>The speaker icon at the top of the player panel toggles browser beeps on/off. The choice is saved in the
-            browser (<code>localStorage</code>) and survives page reloads on that counter PC. Turning sound back on plays
+            browser (<code>localStorage</code>) and survives page reloads on that counter PC. Turning sound back on
+            plays
             a short test beep.</p>
 
         <h3>6.4 Common situations</h3>
@@ -895,7 +955,8 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
             <tbody>
                 <tr>
                     <td>Player lost their card</td>
-                    <td>Card page → <strong>“Gỡ thẻ”</strong> on the old card → <strong>“Gán thẻ”</strong> with the new card</td>
+                    <td>Card page → <strong>“Gỡ thẻ”</strong> on the old card → <strong>“Gán thẻ”</strong> with the new
+                        card</td>
                 </tr>
                 <tr>
                     <td>One card needs to go to another player</td>
@@ -904,7 +965,8 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                 </tr>
                 <tr>
                     <td>Player checked in by mistake</td>
-                    <td>Open the player's Service dialog on Home page and cancel/delete them from the session as usual</td>
+                    <td>Open the player's Service dialog on Home page and cancel/delete them from the session as usual
+                    </td>
                 </tr>
                 <tr>
                     <td>Scanner accidentally adds a player twice from one tap</td>
@@ -931,17 +993,61 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                 </tr>
             </thead>
             <tbody>
-                <tr><td>1</td><td>Plug reader into counter PC, open Notepad, swipe a card</td><td>UID + new line typed; PC sees reader as keyboard</td></tr>
-                <tr><td>2</td><td>Start backend with the new build; check DB</td><td><code>player.card_uid</code> column + unique index exist</td></tr>
-                <tr><td>3</td><td>Login as Root/Admin → <strong>Admin → Quản lý thẻ</strong> → assign a card to a test player</td><td>Row shows the UID (monospace chip)</td></tr>
-                <tr><td>4</td><td>Open Home page, swipe the test card</td><td>Player appears in the left panel with <code>Tiền sân</code>; success beep + snackbar</td></tr>
-                <tr><td>5</td><td>Swipe the same card again</td><td>Warning beep + “đã check-in” message; no duplicate player</td></tr>
-                <tr><td>6</td><td>Assign that test player to a court, swipe again</td><td>Warning “đã check-in”; court assignment untouched</td></tr>
-                <tr><td>7</td><td>Swipe an unassigned card</td><td>Dialog opens with the UID; link to a new name → check-in completes</td></tr>
-                <tr><td>8</td><td>On Card page: change card (tick replace), then remove card</td><td>Old card becomes “unknown” on Home page; player row shows “Chưa gán”</td></tr>
-                <tr><td>9</td><td>Type a player name in the Home player-panel input</td><td>Normal typing works; no RFID action triggered</td></tr>
-                <tr><td>10</td><td>Open any dialog on Home page and swipe a card</td><td>Nothing happens (scanner paused)</td></tr>
-                <tr><td>11</td><td>Toggle speaker icon, reload the page</td><td>Mute state persists; success beep plays when unmuted</td></tr>
+                <tr>
+                    <td>1</td>
+                    <td>Plug reader into counter PC, open Notepad, swipe a card</td>
+                    <td>UID + new line typed; PC sees reader as keyboard</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Start backend with the new build; check DB</td>
+                    <td><code>player.card_uid</code> column + unique index exist</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Login as Root/Admin → <strong>Admin → Quản lý thẻ</strong> → assign a card to a test player</td>
+                    <td>Row shows the UID (monospace chip)</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Open Home page, swipe the test card</td>
+                    <td>Player appears in the left panel with <code>Tiền sân</code>; success beep + snackbar</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Swipe the same card again</td>
+                    <td>Warning beep + “đã check-in” message; no duplicate player</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Assign that test player to a court, swipe again</td>
+                    <td>Warning “đã check-in”; court assignment untouched</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Swipe an unassigned card</td>
+                    <td>Dialog opens with the UID; link to a new name → check-in completes</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>On Card page: change card (tick replace), then remove card</td>
+                    <td>Old card becomes “unknown” on Home page; player row shows “Chưa gán”</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Type a player name in the Home player-panel input</td>
+                    <td>Normal typing works; no RFID action triggered</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Open any dialog on Home page and swipe a card</td>
+                    <td>Nothing happens (scanner paused)</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Toggle speaker icon, reload the page</td>
+                    <td>Mute state persists; success beep plays when unmuted</td>
+                </tr>
             </tbody>
         </table>
 
@@ -969,12 +1075,14 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                     <td>Reader types only part of the UID</td>
                     <td>Keys arrive slower than 80 ms (busy USB hub, long cable)</td>
                     <td>Use a direct USB port/short cable; or raise <code>maxInterKeyMs</code> in
-                        <code>useRfidScanner.js</code> (e.g., 120–150) and rebuild the frontend</td>
+                        <code>useRfidScanner.js</code> (e.g., 120–150) and rebuild the frontend
+                    </td>
                 </tr>
                 <tr>
                     <td>Reader beeps but nothing appears in Notepad</td>
                     <td>Reader in wrong mode (e.g., serial/CDC or proprietary)</td>
-                    <td>Reconfigure using the included config barcodes/manual to HID keyboard mode with Enter suffix; otherwise return it</td>
+                    <td>Reconfigure using the included config barcodes/manual to HID keyboard mode with Enter suffix;
+                        otherwise return it</td>
                 </tr>
                 <tr>
                     <td>Message “Thẻ [...] chưa được gán cho người chơi nào.”</td>
@@ -999,17 +1107,20 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
                 <tr>
                     <td>Backend error on startup: column <code>card_uid</code> already exists</td>
                     <td>Database was altered manually before Liquibase ran</td>
-                    <td>Verify the column/index manually; reconcile the Liquibase checksum/changeSet <code>040</code></td>
+                    <td>Verify the column/index manually; reconcile the Liquibase checksum/changeSet <code>040</code>
+                    </td>
                 </tr>
                 <tr>
                     <td>No beep sound</td>
                     <td>Sound muted, counter PC speakers off, or browser tab never clicked (AudioContext suspended)</td>
-                    <td>Click the speaker icon to unmute; click anywhere on the page once after opening; check system volume</td>
+                    <td>Click the speaker icon to unmute; click anywhere on the page once after opening; check system
+                        volume</td>
                 </tr>
                 <tr>
                     <td>Same card reads two different UID formats (decimal vs hex)</td>
                     <td>Reader configured in decimal on one PC and hex on another</td>
-                    <td>Keep one reader/format per venue, or assign cards only from the format that matches the reader in use</td>
+                    <td>Keep one reader/format per venue, or assign cards only from the format that matches the reader
+                        in use</td>
                 </tr>
             </tbody>
         </table>
@@ -1018,7 +1129,7 @@ Response { success, data: { status, playerName, avaId, checkedInAt, message }, e
         <h2 id="reference">8. Quick reference (API, SQL, settings)</h2>
 
         <h3>8.1 cURL examples</h3>
-<pre><code># Check in by card
+        <pre><code># Check in by card
 curl -X POST "https://&lt;host&gt;/&lt;context&gt;/court-mana/checkinByCard" \
   -H "Authorization: Bearer &lt;JWT&gt;" -H "Content-Type: application/json" \
   -d '{"cardUid":"A1B2C3D4"}'
@@ -1038,7 +1149,7 @@ curl "https://&lt;host&gt;/&lt;context&gt;/court-mana/getPlayerCards?keyword=an"
   -H "Authorization: Bearer &lt;JWT&gt;"</code></pre>
 
         <h3>8.2 Example responses</h3>
-<pre><code>// CHECKED_IN
+        <pre><code>// CHECKED_IN
 {
   "success": true,
   "data": {
@@ -1095,14 +1206,41 @@ curl "https://&lt;host&gt;/&lt;context&gt;/court-mana/getPlayerCards?keyword=an"
                 </tr>
             </thead>
             <tbody>
-                <tr><td>Migration</td><td><code>BadmintonCourtManagement/src/main/resources/db/changelog/player-card.sql</code> (changeset <code>040</code>)</td></tr>
-                <tr><td>Entity / repository</td><td><code>entity/Player.java</code>, <code>repository/UserRepository.java</code></td></tr>
-                <tr><td>Service / controller</td><td><code>core/player/CorePlayerCardService.java</code>, <code>controller/PlayerCardController.java</code></td></tr>
-                <tr><td>Backend tests</td><td><code>src/test/java/com/badminton/core/player/CorePlayerCardServiceTest.java</code></td></tr>
-                <tr><td>Frontend scanner / sound</td><td><code>bad-court-mana-ui/src/page/rfid/useRfidScanner.js</code>, <code>rfidSound.js</code></td></tr>
-                <tr><td>Frontend UI</td><td><code>page/HomePage.js</code>, <code>page/dragNdrop/PlayerArea.js</code>, <code>page/dialog/AssignCardDialog.jsx</code>, <code>page/CardManagementPage.js</code></td></tr>
-                <tr><td>Frontend API</td><td><code>src/api/rfidApi.js</code></td></tr>
-                <tr><td>Frontend test</td><td><code>src/page/rfid/useRfidScanner.test.js</code></td></tr>
+                <tr>
+                    <td>Migration</td>
+                    <td><code>BadmintonCourtManagement/src/main/resources/db/changelog/player-card.sql</code> (changeset
+                        <code>040</code>)</td>
+                </tr>
+                <tr>
+                    <td>Entity / repository</td>
+                    <td><code>entity/Player.java</code>, <code>repository/UserRepository.java</code></td>
+                </tr>
+                <tr>
+                    <td>Service / controller</td>
+                    <td><code>core/player/CorePlayerCardService.java</code>,
+                        <code>controller/PlayerCardController.java</code></td>
+                </tr>
+                <tr>
+                    <td>Backend tests</td>
+                    <td><code>src/test/java/com/badminton/core/player/CorePlayerCardServiceTest.java</code></td>
+                </tr>
+                <tr>
+                    <td>Frontend scanner / sound</td>
+                    <td><code>bad-court-mana-ui/src/page/rfid/useRfidScanner.js</code>, <code>rfidSound.js</code></td>
+                </tr>
+                <tr>
+                    <td>Frontend UI</td>
+                    <td><code>page/HomePage.js</code>, <code>page/dragNdrop/PlayerArea.js</code>,
+                        <code>page/dialog/AssignCardDialog.jsx</code>, <code>page/CardManagementPage.js</code></td>
+                </tr>
+                <tr>
+                    <td>Frontend API</td>
+                    <td><code>src/api/rfidApi.js</code></td>
+                </tr>
+                <tr>
+                    <td>Frontend test</td>
+                    <td><code>src/page/rfid/useRfidScanner.test.js</code></td>
+                </tr>
             </tbody>
         </table>
 
